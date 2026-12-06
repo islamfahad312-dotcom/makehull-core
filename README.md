@@ -1,9 +1,12 @@
-# makehull-core
+# MakeHull: GNN-CVAE for ship hull generation
 
-Geometry, hydrostatics and graph building blocks for machine learning on ship hulls, in PyTorch.
+MakeHull generates ship hulls with a graph-based conditional variational autoencoder (GNN-CVAE). The hull is a graph
+of 20 stations × 21 points. The model takes the main requirements (length, breadth, draft, displacement and LCB) and
+produces new hull shapes that meet them.
 
-This is the public part of **MakeHull**, a research project on generating ship hulls with a graph-based
-conditional variational autoencoder (GNN-CVAE).
+This repository, `makehull-core`, is the public part of the project: the hull graph and message-passing layers used in
+the GNN-CVAE, plus the hydrostatics, resistance and data code around it. The full generative model will stay private
+until the paper is published.
 
 ![Series 60 body plan and resistance curves](docs/series60.png)
 
@@ -11,8 +14,8 @@ conditional variational autoencoder (GNN-CVAE).
 
 | Module | What it does |
 |---|---|
+| `hullcore/graph.py` | The GNN part: a hull as a graph of stations × points, and the message-passing stack conditioned with FiLM |
 | `hullcore/hydrostatics.py` | Displacement, LCB, Cb, Cp, Cm, Cwp and wetted surface for a batch of hulls; differentiable, so it can sit inside a loss |
-| `hullcore/graph.py` | A hull as a graph of stations × points, and a message-passing stack conditioned with FiLM |
 | `hullcore/holtrop.py` | Holtrop–Mennen calm-water resistance, vectorised |
 | `hullcore/offsets.py` | Converts any station offset table to a regular 20 × 21 point grid |
 | `data/series60/` | The five Series 60 parent hulls (Cb 0.60 to 0.80), rebuilt from the published offset tables |
